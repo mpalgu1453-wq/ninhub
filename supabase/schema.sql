@@ -375,6 +375,8 @@ declare
   v_category text;
   v_barcode text;
   v_cost numeric;
+  v_note text;
+  v_missing_zero boolean;
   v_product public.products;
   v_diff integer;
   v_results jsonb := '[]'::jsonb;
@@ -395,6 +397,8 @@ begin
     v_name := nullif(trim(coalesce(r->>'name','')),'');
     v_category := nullif(trim(coalesce(r->>'category','')),'');
     v_barcode := nullif(trim(coalesce(r->>'barcode','')),'');
+    v_note := nullif(trim(coalesce(r->>'note','')),'');
+    v_missing_zero := coalesce((r->>'missing_zero')::boolean, false);
     begin
       v_cost := nullif(trim(coalesce(r->>'cost','')),'')::numeric;
     exception when others then
@@ -414,6 +418,10 @@ begin
     select * into v_product from public.products where code = v_code for update;
 
     if not found then
+      -- รหัสที่ส่งมาเพื่อปรับเหลือ 0 (กรณีไม่มีในไฟล์) ห้ามสร้างสินค้าใหม่หากถูกลบไปแล้ว
+      if v_missing_zero then
+        continue;
+      end if;
       -- รหัสใหม่: สร้างสินค้าใหม่อัตโนมัติ (ยกเว้นโหมด report ที่ไม่เปลี่ยนสต๊อก)
       if p_mode = 'report' then
         v_results := v_results || jsonb_build_object('code', v_code, 'status', 'not_found', 'qty', v_qty);
@@ -447,7 +455,7 @@ begin
       if v_diff <> 0 then
         insert into public.moves (kind, code, name, qty, price, note, before_qty, after_qty, created_by)
         values ('ตรวจนับ', v_code, v_product.name, abs(v_diff), v_product.cost,
-                'ปรับยอดจาก Excel ' || case when v_diff > 0 then '+' else '' end || v_diff, v_product.qty, v_qty, auth.uid());
+                coalesce(v_note, 'ปรับยอดจาก Excel ' || case when v_diff > 0 then '+' else '' end || v_diff), v_product.qty, v_qty, auth.uid());
       end if;
       v_results := v_results || jsonb_build_object('code', v_code, 'status', 'reconciled', 'diff', v_diff, 'qty', v_qty);
     elsif p_mode = 'add' then
