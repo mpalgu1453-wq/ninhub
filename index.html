@@ -29,9 +29,25 @@ input[type=date]{color-scheme:light}
 #navBackdrop{display:none}
 .iconbtn{display:none}
 .navs{display:flex;flex-direction:column;gap:2px}
-.nav{display:block;width:100%;text-align:left;background:transparent;color:var(--muted);border-radius:980px;padding:11px 16px;font-size:15px;font-weight:500}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;background:transparent;color:var(--muted);border-radius:980px;padding:11px 16px;font-size:15px;font-weight:500}
 .nav:hover{background:var(--bg);color:var(--text)}
 .nav.active,.nav.active:hover{background:var(--red);color:#fff}
+.nav-badge{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#fdecef;color:#c9143a;line-height:1.35;font-variant-numeric:tabular-nums;flex:0 0 auto}
+.nav.active .nav-badge{background:rgba(255,255,255,.24);color:#fff}
+.oos-chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.oos-chip{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.oos-chip:hover{border-color:var(--purple);color:var(--purple);background:var(--panel)}
+.oos-chip.active,.oos-chip.active:hover{background:var(--red);border-color:var(--red);color:#fff}
+.oos-chip .cnt{font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:rgba(0,0,0,.07);font-variant-numeric:tabular-nums}
+.oos-chip.active .cnt{background:rgba(255,255,255,.24);color:#fff}
+.oos-group{margin-top:16px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+.oos-group:first-child{margin-top:0}
+.oos-group-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 14px;background:var(--bg);border-bottom:1px solid var(--line)}
+.oos-group-head h3{margin:0;font-size:15px;display:flex;align-items:center;gap:8px}
+.oos-group-head label{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);cursor:pointer}
+.oos-group .tablewrap{border-radius:0}
+.oos-actions{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}
+.oos-actions button{padding:6px 11px;font-size:12.5px}
 .side .foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
 .side .foot .muted{font-size:12px}
 .main{padding:32px;max-width:1480px;width:100%;min-width:0;margin:0 auto}
@@ -386,9 +402,10 @@ table{min-width:560px}th,td{padding:9px 8px}th{font-size:11px}td{font-size:13px}
 <section id="catalogPromoView" class="promopage hidden"></section>
 <footer class="shopfoot">Nintendo Stock · สินค้าพร้อมจำหน่าย · สอบถามหรือจองได้ที่ร้าน</footer>
 </main>
-</div><div id="catalogModal" class="modal hidden" onclick="if(event.target===this)closeCatalogModal()"><div class="modalbox shopmodalbox"><div class="row"><h2 id="catalogModalTitle">รายละเอียดสินค้า</h2><button class="secondary fit" onclick="closeCatalogModal()">ปิด ✕</button></div><div id="catalogModalContent"></div></div></div><div id="catalogImageModal" class="modal hidden" onclick="if(event.target===this)closeCatalogImageManager()"><div class="modalbox shopimgbox"><div class="row"><h2>🖼️ จัดการรูปสินค้า</h2><button class="secondary fit" type="button" onclick="closeCatalogImageManager()">ปิด ✕</button></div><div class="shopimgtools"><input id="catalogImageSearch" class="search" placeholder="ค้นหาชื่อหรือรหัสสินค้า..."><span id="catalogImageCount" class="small muted"></span></div><div id="catalogImageList" class="shopimglist"></div><input id="catalogImageFile" type="file" accept="image/*" class="hidden"></div></div><div id="promoEditModal" class="modal hidden" onclick="if(event.target===this)closePromoEdit()"><div class="modalbox shopmodalbox" style="max-width:560px"><div class="row"><h2 id="promoEditTitle">✏️ แก้ไขโปรโมชั่น</h2><button class="secondary fit" type="button" onclick="closePromoEdit()">ปิด ✕</button></div><div id="promoEditNotice"></div><div class="field"><label>หัวข้อโปรโมชั่น</label><input id="peTitle" placeholder="เช่น โปรโมชั่น Nintendo Switch 2"></div><div class="field"><label>คำโปรย / หัวข้อย่อย</label><input id="peSub" placeholder="เช่น ดีลพิเศษประจำเดือน"></div><div class="field"><label>ป้าย Tag (Badge)</label><input id="peBadge" placeholder="เช่น โปรโมชั่นพิเศษ"></div><div class="field"><label>รายละเอียดเพิ่มเติม (แสดงในหน้าโปรโมชั่น)</label><textarea id="peDesc" rows="3" placeholder="รายละเอียดเงื่อนไขโปรโมชั่น..."></textarea></div><div class="field"><label>ลิงก์รูปภาพ (หรืออัปโหลดด้านล่าง)</label><div class="row" style="gap:8px;align-items:center"><input id="peImg" placeholder="https://..." style="flex:1"><button type="button" class="secondary fit" onclick="$('peImg').value='';$('peFile').value=''" title="ลบรูปภาพ">🗑 ลบรูป</button></div></div><div class="row" style="gap:8px;align-items:center"><input id="peFile" type="file" accept="image/*" style="flex:1"><select id="peFit" style="width:150px"><option value="auto">Auto-fit</option><option value="cover">เต็มกรอบ (Cover)</option><option value="contain">ครบทั้งรูป (Contain)</option></select></div><div class="field"><label>เมื่อกดที่โปรโมชั่น ให้ไปที่หน้า</label><select id="peTarget"><option value="promo">หน้าโปรโมชั่น (แสดงสินค้าในโปร)</option><option value="cat:แผ่นเกม">หมวดหมู่: แผ่นเกม</option><option value="cat:เครื่องเกม">หมวดหมู่: เครื่องเกม</option><option value="cat:ตุ๊กตา">หมวดหมู่: ตุ๊กตา</option><option value="cat:จอยเกม/ACC">หมวดหมู่: จอยเกม/ACC</option><option value="cat:ของแถม">หมวดหมู่: ของแถม</option><option value="all">สินค้าทั้งหมด</option></select></div><div class="field"><label>รหัสสินค้าที่ร่วมโปรโมชั่น (คั่นด้วยลูกน้ำ ,)</label><input id="peCodes" placeholder="เช่น NSW001, ACC001" oninput="renderPromoProductPicker()"></div><div class="field"><label>เลือกสินค้าที่จะแสดงในโปรโมชั่นนี้</label><div id="peProductChips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px"></div><input id="peProductSearch" placeholder="ค้นหาชื่อสินค้า หรือ รหัสเพื่อเลือก..." oninput="renderPromoProductPicker()"><div id="peProductList" style="max-height:190px;overflow:auto;border:1px solid #e2e8f0;border-radius:12px;margin-top:6px;background:#fff"></div></div><div class="row" style="justify-content:space-between;align-items:center;margin-top:12px"><label style="display:flex;align-items:center;gap:6px;font-size:13px"><input id="peActive" type="checkbox" checked> แสดงผลบนหน้าเว็บ</label><button id="peSaveBtn" type="button" onclick="savePromoEdit()">💾 บันทึกโปรโมชั่น</button></div></div></div><div id="featuredEditModal" class="modal hidden" onclick="if(event.target===this)closeFeaturedPicker()"><div class="modalbox shopmodalbox" style="max-width:560px"><div class="row"><h2>✏️ เลือกสินค้าขายดี (สูงสุด 4 รายการ)</h2><button class="secondary fit" type="button" onclick="closeFeaturedPicker()">ปิด ✕</button></div><div id="featuredEditNotice"></div><div class="field"><label>สินค้าที่เลือกไว้ (เรียงตามลำดับที่แสดง)</label><div id="feSelectedList" style="display:flex;flex-direction:column;gap:6px"></div></div><div class="field"><label>ค้นหาสินค้าเพื่อเพิ่ม/เปลี่ยน</label><input id="feSearch" placeholder="ค้นหาชื่อสินค้า หรือ รหัส..." oninput="renderFeaturedPicker()"><div id="feProductList" style="max-height:220px;overflow:auto;border:1px solid #e2e8f0;border-radius:12px;margin-top:6px;background:#fff"></div></div><div class="row" style="justify-content:space-between;align-items:center;margin-top:12px"><button type="button" class="secondary fit" onclick="resetFeaturedEdit()">↺ ใช้อัตโนมัติ (ตามสต๊อกมากสุด)</button><button id="feSaveBtn" type="button" onclick="saveFeaturedEdit()">💾 บันทึกสินค้าขายดี</button></div></div></div><div id="appScreen" class="shell hidden"><header class="mobilebar"><div class="brand" role="button" tabindex="0" title="กลับหน้าหลัก" onclick="page('dashboard');closeNav()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();page('dashboard');closeNav()}"><span>●</span> Nintendo Stock</div><button id="navMenuBtn" class="iconbtn" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="navDrawer">☰</button></header><div id="navBackdrop"></div><aside class="side" id="navDrawer"><div class="brand" role="button" tabindex="0" title="กลับหน้าหลัก" onclick="page('dashboard');closeNav()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();page('dashboard');closeNav()}"><span>●</span> Nintendo Stock</div><div class="navs"><button class="nav active" data-page="dashboard">▦ ภาพรวม</button><button class="nav" data-page="inventory">▣ คลังสินค้า</button><button class="nav adminonly" data-page="movement">⇄ รับเข้า / โอน</button><button class="nav adminonly" data-page="sale">🧾 ขายสินค้า</button><button class="nav adminonly" data-page="discounts">🏷️ ส่วนลด</button><button class="nav adminonly" data-page="reservations">📋 การจอง</button><button class="nav" data-page="excel">▤ Excel นำเข้า–ส่งออก</button><button class="nav" data-page="reports">▥ รายงาน</button><button class="nav adminonly" id="navCompact">🧹 บีบอัดรูป</button><button class="nav" id="navStorefront">🛍️ หน้าร้านลูกค้า</button></div><div class="foot"><div id="userEmail" class="muted"></div><div id="userRole" class="muted"></div><button id="logoutBtn" class="secondary" style="width:100%;margin-top:10px">⏻ ออกจากระบบ</button></div></aside><main class="main"><div class="top"><div><h1 id="pageTitle">ภาพรวมคลังสินค้า</h1><div class="muted">จัดการสินค้าเข้า–ออกและตรวจนับสต๊อก</div></div><div class="row" style="max-width:470px"><input id="globalSearch" class="search" placeholder="ค้นหาชื่อ / รหัส / บาร์โค้ด..."><button id="quickScan" class="secondary fit">▦ สแกน</button></div></div><div id="notice"></div>
-<section id="dashboard"><div class="grid"><div class="card"><div class="metric-label">จำนวนสินค้าในคลัง</div><div class="metric" id="mUnits">0</div><div class="muted small">รวมทุกหมวดหมู่ (ชิ้น)</div></div><div class="card"><div class="metric-label">รหัสสินค้าทั้งหมด</div><div class="metric" id="mSkus">0</div><div class="muted small">SKU ที่ไม่ซ้ำกัน</div></div><div class="card"><div class="metric-label">รับเข้าเดือนนี้</div><div class="metric" id="mIn">0</div><div class="muted small">ชิ้น</div></div><div class="card"><div class="metric-label">ขายออกเดือนนี้</div><div class="metric" id="mOut">0</div><div class="muted small">ชิ้น</div></div></div><div class="card"><h2>หมวดหมู่สินค้า</h2><div class="grid"><div class="card catclick" onclick="openCategory('เครื่องเกม')"><div>🎮 เครื่องเกม</div><div class="metric" id="catConsole">0</div><div class="muted small">ชิ้น</div></div><div class="card catclick" onclick="openCategory('ตุ๊กตา')"><div>🧸 ตุ๊กตา</div><div class="metric" id="catPlush">0</div><div class="muted small">ชิ้น</div></div><div class="card catclick" onclick="openCategory('จอยเกม/ACC')"><div>🕹️ จอยเกม / ACC</div><div class="metric" id="catAcc">0</div><div class="muted small">ชิ้น</div></div><div class="card catclick" onclick="openCategory('แผ่นเกม')"><div>💿 แผ่นเกม</div><div class="metric" id="catGame">0</div><div class="muted small">ชิ้น</div></div><div class="card catclick" onclick="openCategory('ของแถม')"><div>🎁 ของแถม</div><div class="metric" id="catGift">0</div><div class="muted small">ชิ้น</div></div><div class="card catclick" onclick="openCategory('ไม่มีหมวดหมู่')"><div>❔ ไม่มีหมวดหมู่</div><div class="metric" id="catNone">0</div><div class="muted small">ชิ้น</div></div><div class="card catclick" onclick="openLowStock()"><div>⚠️ สินค้าใกล้หมด</div><div class="metric" id="lowStock">0</div><div class="muted small">เหลือ 0: <b id="lowZero">0</b> · เหลือ 1–3: <b id="lowFew">0</b> · กดเพื่อดู</div></div></div></div><div class="card"><div class="row" style="justify-content:space-between;align-items:center;gap:10px"><h2 style="margin:0">🏆 สินค้าขายดี</h2><div class="tabs" id="bestTabs" style="margin:0"><button class="pill active" data-range="day">วันนี้</button><button class="pill" data-range="month">เดือนนี้</button><button class="pill" data-range="year">ปีนี้</button></div></div><div class="row" style="justify-content:space-between;align-items:center;gap:8px;margin:8px 0 12px"><div class="small muted" id="bestSummary">—</div><button id="bestExport" class="secondary fit" style="font-size:12px;padding:6px 10px;white-space:nowrap">⬇ Excel</button></div><div id="bestList" class="best"></div></div><div class="card"><h2>รายการเคลื่อนไหวล่าสุด</h2><div class="tablewrap"><table><thead><tr><th>วันเวลา</th><th>ประเภท</th><th>รหัส</th><th>สินค้า</th><th>จำนวน</th><th>หมายเหตุ</th></tr></thead><tbody id="recentRows"></tbody></table></div></div></section>
+</div><div id="catalogModal" class="modal hidden" onclick="if(event.target===this)closeCatalogModal()"><div class="modalbox shopmodalbox"><div class="row"><h2 id="catalogModalTitle">รายละเอียดสินค้า</h2><button class="secondary fit" onclick="closeCatalogModal()">ปิด ✕</button></div><div id="catalogModalContent"></div></div></div><div id="catalogImageModal" class="modal hidden" onclick="if(event.target===this)closeCatalogImageManager()"><div class="modalbox shopimgbox"><div class="row"><h2>🖼️ จัดการรูปสินค้า</h2><button class="secondary fit" type="button" onclick="closeCatalogImageManager()">ปิด ✕</button></div><div class="shopimgtools"><input id="catalogImageSearch" class="search" placeholder="ค้นหาชื่อหรือรหัสสินค้า..."><span id="catalogImageCount" class="small muted"></span></div><div id="catalogImageList" class="shopimglist"></div><input id="catalogImageFile" type="file" accept="image/*" class="hidden"></div></div><div id="promoEditModal" class="modal hidden" onclick="if(event.target===this)closePromoEdit()"><div class="modalbox shopmodalbox" style="max-width:560px"><div class="row"><h2 id="promoEditTitle">✏️ แก้ไขโปรโมชั่น</h2><button class="secondary fit" type="button" onclick="closePromoEdit()">ปิด ✕</button></div><div id="promoEditNotice"></div><div class="field"><label>หัวข้อโปรโมชั่น</label><input id="peTitle" placeholder="เช่น โปรโมชั่น Nintendo Switch 2"></div><div class="field"><label>คำโปรย / หัวข้อย่อย</label><input id="peSub" placeholder="เช่น ดีลพิเศษประจำเดือน"></div><div class="field"><label>ป้าย Tag (Badge)</label><input id="peBadge" placeholder="เช่น โปรโมชั่นพิเศษ"></div><div class="field"><label>รายละเอียดเพิ่มเติม (แสดงในหน้าโปรโมชั่น)</label><textarea id="peDesc" rows="3" placeholder="รายละเอียดเงื่อนไขโปรโมชั่น..."></textarea></div><div class="field"><label>ลิงก์รูปภาพ (หรืออัปโหลดด้านล่าง)</label><div class="row" style="gap:8px;align-items:center"><input id="peImg" placeholder="https://..." style="flex:1"><button type="button" class="secondary fit" onclick="$('peImg').value='';$('peFile').value=''" title="ลบรูปภาพ">🗑 ลบรูป</button></div></div><div class="row" style="gap:8px;align-items:center"><input id="peFile" type="file" accept="image/*" style="flex:1"><select id="peFit" style="width:150px"><option value="auto">Auto-fit</option><option value="cover">เต็มกรอบ (Cover)</option><option value="contain">ครบทั้งรูป (Contain)</option></select></div><div class="field"><label>เมื่อกดที่โปรโมชั่น ให้ไปที่หน้า</label><select id="peTarget"><option value="promo">หน้าโปรโมชั่น (แสดงสินค้าในโปร)</option><option value="cat:แผ่นเกม">หมวดหมู่: แผ่นเกม</option><option value="cat:เครื่องเกม">หมวดหมู่: เครื่องเกม</option><option value="cat:ตุ๊กตา">หมวดหมู่: ตุ๊กตา</option><option value="cat:จอยเกม/ACC">หมวดหมู่: จอยเกม/ACC</option><option value="cat:ของแถม">หมวดหมู่: ของแถม</option><option value="all">สินค้าทั้งหมด</option></select></div><div class="field"><label>รหัสสินค้าที่ร่วมโปรโมชั่น (คั่นด้วยลูกน้ำ ,)</label><input id="peCodes" placeholder="เช่น NSW001, ACC001" oninput="renderPromoProductPicker()"></div><div class="field"><label>เลือกสินค้าที่จะแสดงในโปรโมชั่นนี้</label><div id="peProductChips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px"></div><input id="peProductSearch" placeholder="ค้นหาชื่อสินค้า หรือ รหัสเพื่อเลือก..." oninput="renderPromoProductPicker()"><div id="peProductList" style="max-height:190px;overflow:auto;border:1px solid #e2e8f0;border-radius:12px;margin-top:6px;background:#fff"></div></div><div class="row" style="justify-content:space-between;align-items:center;margin-top:12px"><label style="display:flex;align-items:center;gap:6px;font-size:13px"><input id="peActive" type="checkbox" checked> แสดงผลบนหน้าเว็บ</label><button id="peSaveBtn" type="button" onclick="savePromoEdit()">💾 บันทึกโปรโมชั่น</button></div></div></div><div id="featuredEditModal" class="modal hidden" onclick="if(event.target===this)closeFeaturedPicker()"><div class="modalbox shopmodalbox" style="max-width:560px"><div class="row"><h2>✏️ เลือกสินค้าขายดี (สูงสุด 4 รายการ)</h2><button class="secondary fit" type="button" onclick="closeFeaturedPicker()">ปิด ✕</button></div><div id="featuredEditNotice"></div><div class="field"><label>สินค้าที่เลือกไว้ (เรียงตามลำดับที่แสดง)</label><div id="feSelectedList" style="display:flex;flex-direction:column;gap:6px"></div></div><div class="field"><label>ค้นหาสินค้าเพื่อเพิ่ม/เปลี่ยน</label><input id="feSearch" placeholder="ค้นหาชื่อสินค้า หรือ รหัส..." oninput="renderFeaturedPicker()"><div id="feProductList" style="max-height:220px;overflow:auto;border:1px solid #e2e8f0;border-radius:12px;margin-top:6px;background:#fff"></div></div><div class="row" style="justify-content:space-between;align-items:center;margin-top:12px"><button type="button" class="secondary fit" onclick="resetFeaturedEdit()">↺ ใช้อัตโนมัติ (ตามสต๊อกมากสุด)</button><button id="feSaveBtn" type="button" onclick="saveFeaturedEdit()">💾 บันทึกสินค้าขายดี</button></div></div></div><div id="appScreen" class="shell hidden"><header class="mobilebar"><div class="brand" role="button" tabindex="0" title="กลับหน้าหลัก" onclick="page('dashboard');closeNav()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();page('dashboard');closeNav()}"><span>●</span> Nintendo Stock</div><button id="navMenuBtn" class="iconbtn" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="navDrawer">☰</button></header><div id="navBackdrop"></div><aside class="side" id="navDrawer"><div class="brand" role="button" tabindex="0" title="กลับหน้าหลัก" onclick="page('dashboard');closeNav()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();page('dashboard');closeNav()}"><span>●</span> Nintendo Stock</div><div class="navs"><button class="nav active" data-page="dashboard">▦ ภาพรวม</button><button class="nav" data-page="inventory">▣ คลังสินค้า</button><button class="nav" data-page="outofstock"><span>⊘ สินค้าหมด</span><span id="navOosCount" class="nav-badge hidden">0</span></button><button class="nav adminonly" data-page="movement">⇄ รับเข้า / โอน</button><button class="nav adminonly" data-page="sale">🧾 ขายสินค้า</button><button class="nav adminonly" data-page="discounts">🏷️ ส่วนลด</button><button class="nav adminonly" data-page="reservations">📋 การจอง</button><button class="nav" data-page="excel">▤ Excel นำเข้า–ส่งออก</button><button class="nav" data-page="reports">▥ รายงาน</button><button class="nav adminonly" id="navCompact">🧹 บีบอัดรูป</button><button class="nav" id="navStorefront">🛍️ หน้าร้านลูกค้า</button></div><div class="foot"><div id="userEmail" class="muted"></div><div id="userRole" class="muted"></div><button id="logoutBtn" class="secondary" style="width:100%;margin-top:10px">⏻ ออกจากระบบ</button></div></aside><main class="main"><div class="top"><div><h1 id="pageTitle">ภาพรวมคลังสินค้า</h1><div class="muted">จัดการสินค้าเข้า–ออกและตรวจนับสต๊อก</div></div><div class="row" style="max-width:470px"><input id="globalSearch" class="search" placeholder="ค้นหาชื่อ / รหัส / บาร์โค้ด..."><button id="quickScan" class="secondary fit">▦ สแกน</button></div></div><div id="notice"></div>
+<section id="dashboard"><div class="grid"><div class="card"><div class="metric-label">จำนวนสินค้าในคลัง</div><div class="metric" id="mUnits">0</div><div class="muted small">รวมทุกหมวดหมู่ (ชิ้น)</div></div><div class="card"><div class="metric-label">รหัสสินค้าทั้งหมด</div><div class="metric" id="mSkus">0</div><div class="muted small" id="mSkusSub">SKU ที่ไม่ซ้ำกัน</div></div><div class="card"><div class="metric-label">รับเข้าเดือนนี้</div><div class="metric" id="mIn">0</div><div class="muted small">ชิ้น</div></div><div class="card"><div class="metric-label">ขายออกเดือนนี้</div><div class="metric" id="mOut">0</div><div class="muted small">ชิ้น</div></div></div><div class="card"><h2>หมวดหมู่สินค้า</h2><div class="grid"><div class="card catclick" onclick="openCategory('เครื่องเกม')"><div>🎮 เครื่องเกม</div><div class="metric" id="catConsole">0</div><div class="muted small">ชิ้น</div></div><div class="card catclick" onclick="openCategory('ตุ๊กตา')"><div>🧸 ตุ๊กตา</div><div class="metric" id="catPlush">0</div><div class="muted small">ชิ้น</div></div><div class="card catclick" onclick="openCategory('จอยเกม/ACC')"><div>🕹️ จอยเกม / ACC</div><div class="metric" id="catAcc">0</div><div class="muted small">ชิ้น</div></div><div class="card catclick" onclick="openCategory('แผ่นเกม')"><div>💿 แผ่นเกม</div><div class="metric" id="catGame">0</div><div class="muted small">ชิ้น</div></div><div class="card catclick" onclick="openCategory('ของแถม')"><div>🎁 ของแถม</div><div class="metric" id="catGift">0</div><div class="muted small">ชิ้น</div></div><div class="card catclick" onclick="openCategory('ไม่มีหมวดหมู่')"><div>❔ ไม่มีหมวดหมู่</div><div class="metric" id="catNone">0</div><div class="muted small">ชิ้น</div></div><div class="card catclick" onclick="openLowStock()"><div>⚠️ สินค้าใกล้หมด</div><div class="metric" id="lowStock">0</div><div class="muted small">เหลือ 1–3 ชิ้น · กดเพื่อดู</div></div><div class="card catclick" onclick="openOutOfStock()"><div>⊘ สินค้าหมด</div><div class="metric" id="lowZero" style="color:var(--red)">0</div><div class="muted small">เหลือ 0 ชิ้น · กดเพื่อดู</div></div></div></div><div class="card"><div class="row" style="justify-content:space-between;align-items:center;gap:10px"><h2 style="margin:0">🏆 สินค้าขายดี</h2><div class="tabs" id="bestTabs" style="margin:0"><button class="pill active" data-range="day">วันนี้</button><button class="pill" data-range="month">เดือนนี้</button><button class="pill" data-range="year">ปีนี้</button></div></div><div class="row" style="justify-content:space-between;align-items:center;gap:8px;margin:8px 0 12px"><div class="small muted" id="bestSummary">—</div><button id="bestExport" class="secondary fit" style="font-size:12px;padding:6px 10px;white-space:nowrap">⬇ Excel</button></div><div id="bestList" class="best"></div></div><div class="card"><h2>รายการเคลื่อนไหวล่าสุด</h2><div class="tablewrap"><table><thead><tr><th>วันเวลา</th><th>ประเภท</th><th>รหัส</th><th>สินค้า</th><th>จำนวน</th><th>หมายเหตุ</th></tr></thead><tbody id="recentRows"></tbody></table></div></div></section>
 <section id="inventory" class="hidden"><div class="card"><div class="row"><h2>คลังสินค้า</h2><div class="row" style="gap:8px;flex:0 0 auto"><select id="bulkCategory" class="hidden" style="max-width:170px;width:auto"><option value="">ย้ายไปหมวด…</option><option>เครื่องเกม</option><option>ตุ๊กตา</option><option>จอยเกม/ACC</option><option>แผ่นเกม</option><option>ของแถม</option><option>ไม่มีหมวดหมู่</option></select><button id="bulkMove" class="secondary hidden">ย้ายหมวดหมู่</button><button id="bulkDelete" class="danger hidden">🗑 ลบที่เลือก</button><button id="newProduct" class="fit adminonly">+ เพิ่มสินค้า</button></div></div><div class="row"><button id="catalogBtn" class="secondary fit">▧ เปิดแคตตาล็อก / พิมพ์เอกสาร</button><button id="catalogExcelBtn" class="secondary fit">⬇ ส่งออก Excel (แยกหมวดหมู่)</button><button id="manageImagesBtn" class="secondary fit adminonly">🖼️ จัดการรูป</button><button id="showTableBtn" class="secondary fit">☷ มุมมองตาราง</button><button id="showGalleryBtn" class="secondary fit">▦ มุมมองรูปสินค้า</button><button id="lowFilter" class="secondary fit">⚠️ ใกล้หมด</button></div><div class="row"><div class="field"><label>ค้นหาสินค้า</label><input id="invSearch" placeholder="รหัส ชื่อ หรือบาร์โค้ด"></div><div class="field"><label>หมวดหมู่</label><select id="invCategory"><option value="">ทุกหมวดหมู่</option><option>เครื่องเกม</option><option>ตุ๊กตา</option><option>จอยเกม/ACC</option><option>แผ่นเกม</option><option>ของแถม</option><option>ไม่มีหมวดหมู่</option></select></div><div class="field" style="max-width:150px"><label>แสดงต่อหน้า</label><select id="pageSize"><option value="20">20</option><option value="50" selected>50</option><option value="100">100</option><option value="0">ทั้งหมด</option></select></div></div><div id="productGallery" class="product-gallery hidden"></div><div id="inventoryTableWrap" class="tablewrap"><table><thead><tr><th class="adminonly" style="width:36px"><input type="checkbox" id="checkAll" title="เลือกทั้งหน้านี้"></th><th>รหัสสินค้า</th><th>ชื่อสินค้า</th><th>หมวดหมู่</th><th>บาร์โค้ด</th><th>คงเหลือ</th><th>ต้นทุน/ชิ้น</th><th class="adminonly">จัดการ</th></tr></thead><tbody id="inventoryRows"></tbody></table></div><div id="pager" class="pager"></div></div></section>
+<section id="outofstock" class="hidden"><div class="card"><div class="row"><h2>⊘ สินค้าหมด (0 ชิ้น) <span id="oosTotalBadge" class="tag bad" style="vertical-align:2px;margin-left:6px">0 รายการ</span></h2><div class="row" style="gap:8px;flex:0 0 auto"><select id="oosBulkCategory" class="hidden" style="max-width:170px;width:auto"><option value="">ย้ายไปหมวด…</option><option>เครื่องเกม</option><option>ตุ๊กตา</option><option>จอยเกม/ACC</option><option>แผ่นเกม</option><option>ของแถม</option><option>ไม่มีหมวดหมู่</option></select><button id="oosBulkMove" class="secondary hidden">ย้ายหมวดหมู่</button><button id="oosBulkDelete" class="danger hidden">🗑 ลบที่เลือก</button></div></div><div id="oosCatChips" class="oos-chips"></div><div class="row"><button id="oosExcelBtn" class="secondary fit">⬇ ส่งออก Excel (สินค้าหมดแยกหมวดหมู่)</button><button id="oosShowGroupBtn" class="secondary fit">☷ แยกตามหมวดหมู่</button><button id="oosShowGalleryBtn" class="secondary fit">▦ มุมมองรูปสินค้า</button></div><div class="row"><div class="field"><label>ค้นหาสินค้าหมด</label><input id="oosSearch" placeholder="รหัส ชื่อ หรือบาร์โค้ด"></div><div class="field"><label>หมวดหมู่</label><select id="oosCategory"><option value="">ทุกหมวดหมู่</option><option>เครื่องเกม</option><option>ตุ๊กตา</option><option>จอยเกม/ACC</option><option>แผ่นเกม</option><option>ของแถม</option><option>ไม่มีหมวดหมู่</option></select></div></div><div id="oosGallery" class="hidden"></div><div id="oosGroups"></div><div class="foot">สินค้าที่เหลือ 0 ชิ้นจะถูกย้ายมาที่นี่โดยอัตโนมัติ (แยกตามหมวดหมู่เดิม) · เมื่อรับเข้าสต๊อกหรือแก้ไขจำนวนมากกว่า 0 สินค้าจะย้ายกลับไปหน้า <b>คลังสินค้า</b> ทันที</div></div></section>
 <section id="movement" class="hidden"><div class="card"><h2>รับสินค้าเข้า / โอนออก</h2><div class="tabs"><button class="pill active adminonly" data-kind="รับเข้า">รับสินค้าเข้า</button><button class="pill adminonly" data-kind="โอนออก">โอนให้ร้านอื่น</button></div><div class="two"><div class="field"><label>สแกนบาร์โค้ด / รหัสสินค้า</label><div class="row"><input id="moveCode" placeholder="ยิงบาร์โค้ดหรือพิมพ์รหัส"><button id="cameraBtn" class="secondary fit">📷 กล้อง</button></div><video id="camera" class="hidden" playsinline style="width:100%;border-radius:10px"></video></div><div class="field"><label>สินค้า</label><select id="moveProduct"></select></div><div class="field"><label>จำนวน (จำนวนเต็ม)</label><input id="moveQty" type="number" min="1" value="1"></div><div class="field"><label>ราคาต่อชิ้น (บาท) — ต้นทุน/มูลค่าที่บันทึก</label><input id="movePrice" type="number" min="0" value="0"></div><div class="field" id="storeField"><label>ร้านปลายทาง (เฉพาะการโอน)</label><input id="moveStore" placeholder="ชื่อร้านที่รับโอน"></div><div class="field"><label>หมายเหตุ</label><input id="moveNote" placeholder="ผู้รับผิดชอบ / หมายเหตุ"></div></div><button id="saveMove">บันทึกรายการ</button><div class="foot">ระบบตรวจสอบยอดคงเหลือก่อนโอนออก การบันทึกจะบันทึกลงฐานข้อมูลออนไลน์ร่วมกันทุกอุปกรณ์</div></div></section><section id="sale" class="hidden"><div class="card"><h2>ขายสินค้า</h2><div class="two"><div class="field"><label>สแกนบาร์โค้ด / รหัสสินค้า</label><div class="row"><input id="saleCode" placeholder="ยิงบาร์โค้ดหรือพิมพ์รหัส"><button id="saleCameraBtn" class="secondary fit">📷 กล้อง</button></div><video id="saleCamera" class="hidden" playsinline style="width:100%;border-radius:10px"></video></div><div class="field"><label>สินค้า</label><select id="saleProduct"></select></div><div class="field"><label>จำนวน (จำนวนเต็ม)</label><input id="saleQty" type="number" min="1" value="1"></div><div class="field"><label>ราคาต่อชิ้น (บาท)</label><input id="salePrice" type="number" min="0" value="0"><div id="saleDiscountHint" class="small" style="margin-top:4px"></div></div><div class="field"><label>หมายเหตุ</label><input id="saleNote" placeholder="ชื่อผู้ขาย / หมายเหตุ"></div></div><button id="addToBill">＋ เพิ่มลงบิล</button><div id="cartBox"><h3 style="margin:18px 0 8px">🧾 รายการในบิลนี้ <span class="small muted" id="billHint"></span></h3><div class="tablewrap"><table><thead><tr><th>รหัส</th><th>สินค้า</th><th>จำนวน</th><th>ราคา/ชิ้น</th><th>รวม</th><th></th></tr></thead><tbody id="cartRows"></tbody></table></div><div class="row" style="justify-content:space-between;align-items:center;margin-top:10px"><span class="small muted" id="cartCount">ยังไม่มีรายการ</span><b id="cartTotal">0 ฿</b></div><div class="row" style="gap:8px;margin-top:10px"><button id="saveBill">💾 บันทึกบิล</button><button id="clearBill" class="secondary">ล้างบิล</button></div></div><div class="foot">ระบบตรวจสอบยอดคงเหลือก่อนขาย การบันทึกบิลจะตัดสต๊อกทุกรายการพร้อมกัน และบันทึกลงฐานข้อมูลออนไลน์ร่วมกันทุกอุปกรณ์</div></div><div class="card" style="margin-top:18px"><div class="row"><h2>บิลขายล่าสุด</h2><button id="refreshBills" class="secondary fit">↻ รีเฟรช</button></div><div class="tablewrap"><table class="billtable"><thead><tr><th>วันเวลา</th><th>เลขบิล</th><th>รายการ</th><th>ชิ้น</th><th>ยอดรวม</th><th>จัดการ</th></tr></thead><tbody id="billRows"></tbody></table></div><div class="small muted" style="margin-top:8px">รวมรายการขายที่บันทึกไว้ล่าสุด — บิลที่บันทึกก่อนอัปเดตจะแสดงเป็น “บิลเดี่ยว”</div></div></section>
 <section id="discounts" class="hidden"><div class="card"><div class="row"><h2>🏷️ ส่วนลด / โปรโมชั่น</h2><div class="row" style="gap:8px;flex:0 0 auto"><button id="newDiscount" class="fit">+ เพิ่มส่วนลด</button><button id="refreshDiscounts" class="secondary fit">↻ รีเฟรช</button></div></div><div id="discountNotice"></div><div class="tablewrap"><table><thead><tr><th>สินค้า</th><th>ส่วนลด</th><th>ราคาปกติ → หลังลด</th><th>ช่วงวันที่</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody id="discountRows"></tbody></table></div><div class="foot">ส่วนลดจะขึ้นบนแคตตาล็อกลูกค้าอัตโนมัติเมื่อถึงวันเริ่ม และหายไปเมื่อเลยวันสิ้นสุด · ตั้งได้หลายรายการต่อสินค้า ระบบจะใช้ส่วนลดที่ถูกที่สุด</div></div></section><section id="reservations" class="hidden"><div class="card"><div class="row"><h2>📋 การจองจากลูกค้า</h2><div class="row" style="gap:8px;flex:0 0 auto"><button id="rsvScanBtn" class="fit" type="button">📷 สแกนใบจอง (QR)</button><button id="refreshReservations" class="secondary fit" type="button">↻ รีเฟรช</button></div></div><div id="reservationNotice"></div><div class="grid"><div class="card"><div class="metric-label">รอยืนยัน</div><div class="metric" id="rsvPending">0</div><div class="muted small">รายการ</div></div><div class="card"><div class="metric-label">ยืนยันแล้ว</div><div class="metric" id="rsvConfirmed">0</div><div class="muted small">รอลูกค้ามารับ</div></div><div class="card"><div class="metric-label">รับสินค้าแล้ว</div><div class="metric" id="rsvCompleted">0</div><div class="muted small">รายการ</div></div><div class="card"><div class="metric-label">ยกเลิก</div><div class="metric" id="rsvCancelled">0</div><div class="muted small">รายการ</div></div></div><div class="row"><div class="field"><label>ค้นหา (รหัสออเดอร์ RSV-... / ชื่อ / เบอร์โทร / สินค้า)</label><input id="rsvSearch" placeholder="สแกน QR หรือพิมพ์รหัส RSV-... / ชื่อ / เบอร์ / รหัสสินค้า"></div><div class="field"><label>สถานะ</label><select id="rsvStatusFilter"><option value="">ทั้งหมด</option><option value="pending">รอยืนยัน</option><option value="confirmed">ยืนยันแล้ว</option><option value="completed">รับสินค้าแล้ว</option><option value="cancelled">ยกเลิก</option></select></div></div><div class="tablewrap"><table><thead><tr><th>วันที่จอง / รหัสออเดอร์</th><th>สินค้า</th><th>จำนวน</th><th>ลูกค้า</th><th>เบอร์โทร</th><th>วันที่รับ</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody id="reservationRows"></tbody></table></div><div class="foot">เมื่อลูกค้าจอง ยอดที่แสดงบนเว็บลูกค้า (<b>ninhub-shop</b>) จะหักออกอัตโนมัติทันที (จำกัดไม่เกิน 10 ชิ้น/ใบเสร็จ) แต่<b>ไม่ตัดสต๊อกจริงฝั่งหลังบ้าน</b> — เมื่อลูกค้ามารับสินค้า ให้สแกน QR ใบจอง บันทึกขายที่หน้า <b>🧾 ขายสินค้า</b> แล้วกด “รับสินค้าแล้ว” ที่รายการนี้ (หากกด “ยกเลิก” ยอดบนเว็บลูกค้าจะคืนกลับอัตโนมัติ)</div></div></section><section id="excel" class="hidden"><div class="two"><div class="card adminonly"><h2>↑ นำเข้า Excel</h2><p class="muted">รองรับ .xlsx และ .xls โดยใช้คอลัมน์ <b>รหัสสินค้า, จำนวน</b> (ชื่อสินค้า / หมวดหมู่ / บาร์โค้ด / ราคา ใส่ได้ถ้ามี — รองรับหัวตารางภาษาอังกฤษและรายงาน POS) · <b>รหัสที่ยังไม่มีในคลัง ระบบจะสร้างสินค้าใหม่ให้อัตโนมัติในหมวด “ไม่มีหมวดหมู่”</b> · บาร์โค้ดใช้คอลัมน์ SBC ก่อน ถ้าว่างจะใช้ IBC แทน · <b>ค่าเริ่มต้น: ตั้งจำนวนคงเหลือตามจำนวนในไฟล์ (ไม่บวกกับยอดเดิม) และปรับรายการที่ไม่มีในไฟล์ให้เหลือ 0 ชิ้น</b></p><div class="upload"><input id="excelFile" type="file" accept=".xlsx,.xls,.csv"><div class="small muted">เลือกไฟล์ที่นับจากคลังสินค้า</div></div><div class="field"><label>เมื่อยืนยันผลตรวจนับ</label><select id="importMode"><option value="reconcile" selected>ตั้งยอดคงเหลือตามจำนวนในไฟล์ (ใช้จำนวนในไฟล์เป็นยอดจริง)</option><option value="meta">อัปเดตเฉพาะบาร์โค้ด/ราคา (ไม่แตะจำนวน)</option><option value="report">เก็บเป็นรายงานตรวจนับ ไม่เปลี่ยนสต๊อก</option><option value="add">บวกจำนวนเพิ่มเข้าสต๊อก (รับเข้า) — เฉพาะกรณีเพิ่มของใหม่</option></select><label id="zeroMissingWrap" style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13.5px;color:var(--text);cursor:pointer"><input id="zeroMissing" type="checkbox" checked><span>สินค้าในคลังที่ไม่มีในไฟล์ ให้ปรับเหลือ <b>0 ชิ้น</b></span></label><div id="importModeHint" class="small muted" style="margin-top:6px">ค่าเริ่มต้น: ระบบจะ <b>ตั้งจำนวนคงเหลือเท่ากับจำนวนในไฟล์</b> (ไม่บวกกับยอดเดิม) — ถ้าจำนวนในไฟล์น้อยกว่าจะลดยอดลง และ<b>รายการที่ไม่มีในไฟล์จะถูกปรับเหลือ 0 ชิ้น</b></div></div><div id="importSummary" class="notice">เลือกไฟล์เพื่อเริ่มตรวจสอบ</div><div class="tablewrap"><table><thead><tr><th>รหัส</th><th>ชื่อ</th><th>บาร์โค้ด</th><th>ราคา</th><th>จำนวนในไฟล์</th><th>ในระบบ</th><th>ผลต่าง</th><th>สถานะ</th></tr></thead><tbody id="importRows"></tbody></table></div><button id="confirmImport" disabled>✓ ยืนยันนำเข้าข้อมูล</button></div><div class="card"><h2>↓ ส่งออก Excel</h2><p class="muted">ส่งออกจำนวนคงเหลือปัจจุบัน พร้อมรหัสสินค้า ชื่อสินค้า และหมวดหมู่</p><div class="field"><label>หมวดหมู่</label><select id="exportCategory"><option value="">ทุกหมวดหมู่</option><option>เครื่องเกม</option><option>ตุ๊กตา</option><option>จอยเกม/ACC</option><option>แผ่นเกม</option><option>ของแถม</option><option>ไม่มีหมวดหมู่</option></select></div><div class="field"><label>ชนิดข้อมูล</label><select id="exportType"><option value="stock">สินค้าคงเหลือปัจจุบัน</option><option value="transactions">ประวัติรับเข้า–ขาย–โอน</option><option value="in">ประวัติรับเข้า</option><option value="out">ประวัติขาย</option><option value="transfer">ประวัติโอน</option></select></div><button id="exportBtn" class="green">ดาวน์โหลดไฟล์ Excel</button><button id="templateBtn" class="secondary">ดาวน์โหลดแม่แบบตรวจนับ</button><div class="notice">ก่อนนำเข้า ระบบจะแสดงรหัสที่ไม่พบ จำนวนผิดรูปแบบ และผลต่างให้ตรวจสอบก่อนยืนยันเสมอ</div></div></div></section>
 <section id="reports" class="hidden"><div class="card"><h2>รายงานการเคลื่อนไหว</h2><div class="row"><div class="field"><label>จากวันที่</label><input id="reportFrom" type="date"></div><div class="field"><label>ถึงวันที่</label><input id="reportTo" type="date"></div><div class="field"><label>ช่วงด่วน</label><select id="reportPreset"><option value="today">วันนี้</option><option value="7">7 วันล่าสุด</option><option value="month" selected>เดือนนี้</option><option value="year">ปีนี้</option><option value="all">ทั้งหมด</option><option value="custom">กำหนดเอง</option></select></div><div class="field"><label>ประเภท</label><select id="reportKind"><option value="">ทั้งหมด</option><option>รับเข้า</option><option>ขายออก</option><option>โอนออก</option><option>ตรวจนับ</option></select></div><button id="runReport" class="fit">แสดงรายงาน</button></div><div class="small muted" id="reportRangeLabel"></div><div class="grid"><div class="card"><div class="muted">รับเข้า (ชิ้น)</div><div class="metric" id="rIn">0</div></div><div class="card"><div class="muted">ขายออก (ชิ้น)</div><div class="metric" id="rSold">0</div></div><div class="card"><div class="muted">โอนออก (ชิ้น)</div><div class="metric" id="rTransfer">0</div></div><div class="card"><div class="muted">ยอดขาย (บาท)</div><div class="metric" id="rSales">0</div></div></div><div class="tablewrap"><table><thead><tr><th>วันเวลา</th><th>ประเภท</th><th>รหัส</th><th>สินค้า</th><th>จำนวน</th><th>มูลค่า</th><th>หมายเหตุ</th></tr></thead><tbody id="reportRows"></tbody></table></div><button id="reportExport" class="secondary">ส่งออกรายงาน Excel</button></div></section>
@@ -397,7 +414,9 @@ table{min-width:560px}th,td{padding:9px 8px}th{font-size:11px}td{font-size:13px}
 <div id="billModal" class="modal hidden" onclick="if(event.target===this)closeBill()"><div class="modalbox"><div class="row"><h2 id="billTitle">รายละเอียดบิล</h2><button class="secondary fit" onclick="closeBill()">ปิด ✕</button></div><div id="billContent"></div></div></div><div id="rsvSlipModal" class="modal hidden" onclick="if(event.target===this)closeRsvSlip()"><div class="modalbox" style="max-width:480px"><div class="row"><h2 id="rsvSlipTitle">🎫 ใบยืนยันการจอง</h2><button class="secondary fit" type="button" onclick="closeRsvSlip()">ปิด ✕</button></div><div id="rsvSlipContent"></div></div></div>
 <script>
 const $=id=>document.getElementById(id);
-let db={products:[],moves:[],discounts:[]},kind='รับเข้า',importData=[],cameraStream=null,editing=null,user=null,profile=null,isAdmin=false,sb,selectedCodes=new Set(),pageNo=1,pageSize=50,lowOnly=false;
+let db={products:[],moves:[],discounts:[]},kind='รับเข้า',importData=[],cameraStream=null,editing=null,user=null,profile=null,isAdmin=false,sb,selectedCodes=new Set(),oosSelectedCodes=new Set(),oosView='group',pageNo=1,pageSize=50,lowOnly=false;
+const CAT_ORDER=['เครื่องเกม','ตุ๊กตา','จอยเกม/ACC','แผ่นเกม','ของแถม','ไม่มีหมวดหมู่'];
+const CAT_ICON={'เครื่องเกม':'🎮','ตุ๊กตา':'🧸','จอยเกม/ACC':'🕹️','แผ่นเกม':'💿','ของแถม':'🎁','ไม่มีหมวดหมู่':'❔'};
 let cart=[],lastBill='';
 if(!window.SUPABASE_URL||window.SUPABASE_URL.includes('YOUR_SUPABASE_URL')||!window.SUPABASE_ANON_KEY||window.SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_KEY')){
   document.addEventListener('DOMContentLoaded',()=>{authNote('ยังไม่ได้ตั้งค่า Supabase — แก้ไขไฟล์ js/config.js ให้เรียบร้อยก่อนใช้งาน (ดูขั้นตอนใน README.md)','err')});
@@ -668,7 +687,8 @@ let gQueue=new Set(),gTimer=null;
 function fillTiles(codes){
   codes.forEach(code=>{
     const img=imageMap.get(code);if(!img)return;
-    document.querySelectorAll('#productGallery [data-img="'+String(code).replace(/"/g,'\\"')+'"]').forEach(el=>{
+    const sel='[data-img="'+String(code).replace(/"/g,'\\"')+'"]';
+    document.querySelectorAll('#productGallery '+sel+', #oosGallery '+sel).forEach(el=>{
       if(el.dataset.loaded)return;el.dataset.loaded='1';delete el.dataset.queued;
       el.innerHTML=`<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='🎮<br>ลิงก์รูปใช้ไม่ได้'">`;
     });
@@ -683,17 +703,31 @@ function loadTile(el){
   gTimer=setTimeout(()=>{const codes=[...gQueue];gQueue.clear();loadImagesFor(codes).then(()=>fillTiles(codes)).catch(()=>{})},80);
 }
 function hydrateGallery(){
-  const els=[...document.querySelectorAll('#productGallery [data-img]')];
+  const els=[...document.querySelectorAll('#productGallery [data-img], #oosGallery [data-img]')];
   if(!('IntersectionObserver' in window)){els.forEach(loadTile);return}
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);loadTile(e.target)}}),{rootMargin:'300px'});
   els.forEach(el=>io.observe(el));
 }
 function placeholder(){return '<div style="font-size:42px">🎮</div><div class="small">ยังไม่มีรูปสินค้า</div>'}
-function openProduct(code){let p=db.products.find(x=>x.code===code);if(!p)return;getImage(p.code).catch(()=>{}).then(()=>{$('modalTitle').textContent=p.name;$('modalContent').innerHTML=`<div class="two"><div>${photo(p)?`<img class="detail-photo" src="${esc(photo(p))}" alt="${esc(p.name)}" referrerpolicy="no-referrer" onerror="imgFail(this)">`:`<div class="detail-photo" style="display:grid;place-content:center;text-align:center">${placeholder()}</div>`}</div><div><h2>${esc(p.name)}</h2><p class="muted">รหัสสินค้า: ${esc(p.code)}</p><p>หมวดหมู่: ${esc(p.category)}</p><p>บาร์โค้ด: ${esc(p.barcode||'—')}</p><p>คงเหลือ: <b>${n(p.qty)} ชิ้น</b></p><p>ราคาขาย: ${Number(p.price)>0?n(p.price)+' บาท':'ยังไม่ตั้งราคา'}</p><p>ต้นทุน/ชิ้น: ${n(p.cost)} บาท</p>${isAdmin?`<button onclick="closeProductModal();editProduct('${esc(p.code)}')">แก้ไขสินค้า / รูปภาพ</button>${photo(p)&&/^https?:\/\//i.test(photo(p))?`<button class="secondary" data-copyimg="${esc(photo(p))}" onclick="copyImageUrl(this.dataset.copyimg)">คัดลอกลิงก์รูป</button>`:''}`:''}</div></div>`;$('productModal').classList.remove('hidden')})}
+function openProduct(code){let p=db.products.find(x=>x.code===code);if(!p)return;getImage(p.code).catch(()=>{}).then(()=>{$('modalTitle').textContent=p.name;$('modalContent').innerHTML=`<div class="two"><div>${photo(p)?`<img class="detail-photo" src="${esc(photo(p))}" alt="${esc(p.name)}" referrerpolicy="no-referrer" onerror="imgFail(this)">`:`<div class="detail-photo" style="display:grid;place-content:center;text-align:center">${placeholder()}</div>`}</div><div><h2>${esc(p.name)}</h2><p class="muted">รหัสสินค้า: ${esc(p.code)}</p><p>หมวดหมู่: ${esc(p.category)}</p><p>บาร์โค้ด: ${esc(p.barcode||'—')}</p><p>คงเหลือ: <b>${n(p.qty)} ชิ้น</b></p><p>ราคาขาย: ${Number(p.price)>0?n(p.price)+' บาท':'ยังไม่ตั้งราคา'}</p><p>ต้นทุน/ชิ้น: ${n(p.cost)} บาท</p>${isAdmin?`<div class="row" style="gap:8px;margin-top:10px">${Number(p.qty)<=0?`<button class="green fit" onclick="closeProductModal();restockProduct('${esc(p.code)}')">+ รับเข้า</button>`:''}<button class="fit" onclick="closeProductModal();editProduct('${esc(p.code)}')">แก้ไขสินค้า / รูปภาพ</button>${photo(p)&&/^https?:\/\//i.test(photo(p))?`<button class="secondary fit" data-copyimg="${esc(photo(p))}" onclick="copyImageUrl(this.dataset.copyimg)">คัดลอกลิงก์รูป</button>`:''}</div>`:''}</div></div>`;$('productModal').classList.remove('hidden')})}
 function closeProductModal(){$('productModal').classList.add('hidden')}
 function openCategory(cat){setLowFilter(false);page('inventory');$('invCategory').value=cat;$('invSearch').value='';pageNo=1;render();note('กำลังแสดงหมวดหมู่: '+cat)}
 function setLowFilter(on){lowOnly=!!on;const b=$('lowFilter');if(b){b.classList.toggle('green',lowOnly);b.textContent=lowOnly?'⚠️ ใกล้หมด ✓':'⚠️ ใกล้หมด'}}
-function openLowStock(){page('inventory');$('invCategory').value='';$('invSearch').value='';pageNo=1;setLowFilter(true);render();note('สินค้าใกล้หมด · เหลือ 0: '+db.products.filter(p=>Number(p.qty)<=0).length+' รายการ · เหลือ 1–3: '+db.products.filter(p=>Number(p.qty)>0&&Number(p.qty)<=3).length+' รายการ')}
+function openLowStock(){page('inventory');$('invCategory').value='';$('invSearch').value='';pageNo=1;setLowFilter(true);render();note('สินค้าใกล้หมด (เหลือ 1–3 ชิ้น): '+db.products.filter(p=>Number(p.qty)>0&&Number(p.qty)<=3).length+' รายการ')}
+function openOutOfStock(cat){page('outofstock');if(cat!==undefined)$('oosCategory').value=cat;$('oosSearch').value='';renderOutOfStock();note(cat?'สินค้าหมดหมวด: '+cat:'แสดงสินค้าหมดทั้งหมด (0 ชิ้น)')}
+window.pickOosCategory=cat=>{$('oosCategory').value=cat||'';renderOutOfStock()};
+window.restockProduct=code=>{
+  if(!isAdmin)return note('เฉพาะแอดมินเท่านั้นที่รับเข้าสินค้าได้','err');
+  const p=db.products.find(x=>x.code===code);if(!p)return;
+  page('movement');
+  setKind('รับเข้า');
+  $('moveProduct').value=p.code;
+  $('moveCode').value=p.barcode||p.code;
+  autoFillMovePrice();
+  $('moveQty').value=1;
+  $('moveQty').focus();
+  note('เตรียมรับเข้าสินค้า: '+p.name+' ('+p.code+') — ใส่จำนวนแล้วกดบันทึกรายการ');
+};
 function catalogPriceInfo(p){
   const base=Number(p&&p.price)>0?Number(p.price):(Number(p&&p.cost)>0?Number(p.cost):suggestedPrice(p));
   if(!(base>0))return {base:0,discount:null};
@@ -708,8 +742,8 @@ function catalogPriceInfo(p){
 }
 async function exportCatalog(){
   let cat=$('invCategory').value;
-  let list=db.products.filter(p=>!cat||p.category===cat);
-  if(!list.length)return note('ไม่มีสินค้าในหมวดหมู่ที่เลือก','err');
+  let list=db.products.filter(p=>Number(p.qty)>0&&(!cat||p.category===cat));
+  if(!list.length)return note('ไม่มีสินค้าที่มีสต๊อกในหมวดหมู่ที่เลือก','err');
   if(list.length>40&&!confirm('แคตตาล็อกจะโหลดรูป '+list.length+' รายการ (ใช้เน็ตมาก) ดำเนินการต่อ?'))return;
   let w=window.open('','_blank');
   if(!w)return note('เบราว์เซอร์บล็อกหน้าต่างเอกสาร กรุณาอนุญาตป๊อปอัป','err');
@@ -787,43 +821,127 @@ body{margin:0;background:#eef2f7;color:#111827;font-family:'Segoe UI',system-ui,
 }
 function findProduct(s){s=String(s||'').trim().toLowerCase();return db.products.find(p=>p.code.toLowerCase()===s||String(p.barcode).toLowerCase()===s||p.name.toLowerCase()===s)}
 
+function syncOosSelection(){
+  const boxes=[...document.querySelectorAll('#oosGroups .oosCheck')];
+  document.querySelectorAll('#oosGroups .oosGroupCheck').forEach(gc=>{
+    const grp=gc.closest('.oos-group');
+    const gBoxes=grp?[...grp.querySelectorAll('.oosCheck')]:[];
+    gc.checked=gBoxes.length>0&&gBoxes.every(c=>oosSelectedCodes.has(c.dataset.code));
+  });
+  const b=$('oosBulkDelete');
+  if(b){b.classList.toggle('hidden',!(isAdmin&&oosSelectedCodes.size));b.textContent='🗑 ลบที่เลือก ('+oosSelectedCodes.size+')'}
+  const mv=$('oosBulkMove');
+  if(mv){
+    const show=!(!isAdmin||!oosSelectedCodes.size);
+    mv.classList.toggle('hidden',!show);
+    mv.textContent='📁 ย้ายหมวดหมู่ ('+oosSelectedCodes.size+')';
+    $('oosBulkCategory').classList.toggle('hidden',!show);
+  }
+}
+
+function renderOutOfStock(){
+  const allOos=db.products.filter(p=>Number(p.qty)<=0);
+  const liveOos=new Set(allOos.map(p=>p.code));
+  [...oosSelectedCodes].forEach(c=>{if(!liveOos.has(c))oosSelectedCodes.delete(c)});
+
+  const badge=$('oosTotalBadge');
+  if(badge)badge.textContent=n(allOos.length)+' รายการ';
+  const navBadge=$('navOosCount');
+  if(navBadge){navBadge.textContent=n(allOos.length);navBadge.classList.toggle('hidden',allOos.length===0)}
+
+  const cat=$('oosCategory')?$('oosCategory').value:'';
+  const q=($('oosSearch')?$('oosSearch').value:'').trim().toLowerCase();
+
+  const catCounts=new Map();
+  CAT_ORDER.forEach(c=>catCounts.set(c,0));
+  allOos.forEach(p=>{const k=String(p.category||'').trim()||'ไม่มีหมวดหมู่';catCounts.set(k,(catCounts.get(k)||0)+1)});
+  const extraCats=[...catCounts.keys()].filter(k=>!CAT_ORDER.includes(k)).sort((a,b)=>a.localeCompare(b,'th'));
+  const orderedCats=[...CAT_ORDER,...extraCats];
+
+  const chipsEl=$('oosCatChips');
+  if(chipsEl){
+    chipsEl.innerHTML=`<button type="button" class="oos-chip ${!cat?'active':''}" onclick="pickOosCategory('')">ทั้งหมด <span class="cnt">${n(allOos.length)}</span></button>`
+      +orderedCats.map(c=>`<button type="button" class="oos-chip ${cat===c?'active':''}" onclick="pickOosCategory('${esc(c)}')">${CAT_ICON[c]||'📁'} ${esc(c)} <span class="cnt">${n(catCounts.get(c)||0)}</span></button>`).join('');
+  }
+
+  const filtered=allOos.filter(p=>{
+    const pCat=String(p.category||'').trim()||'ไม่มีหมวดหมู่';
+    return (!cat||pCat===cat)&&(!q||(p.code+' '+p.name+' '+(p.barcode||'')).toLowerCase().includes(q));
+  });
+
+  const groups=[];
+  orderedCats.forEach(c=>{
+    const items=filtered.filter(p=>(String(p.category||'').trim()||'ไม่มีหมวดหมู่')===c).sort((a,b)=>String(a.code).localeCompare(String(b.code),'th',{numeric:true}));
+    if(items.length)groups.push({cat:c,items});
+  });
+
+  const groupsEl=$('oosGroups'),galEl=$('oosGallery');
+  if(oosView==='gallery'){
+    if(groupsEl)groupsEl.classList.add('hidden');
+    if(galEl){
+      galEl.classList.remove('hidden');
+      galEl.innerHTML=!allOos.length
+        ?'<div class="empty">🎉 ไม่มีสินค้าหมดในขณะนี้ — สินค้าทุกรายการมีสต๊อกคงเหลือ</div>'
+        :!groups.length
+          ?'<div class="empty">ไม่พบสินค้าหมดตามเงื่อนไขที่ค้นหา</div>'
+          :groups.map(g=>`<div class="oos-group"><div class="oos-group-head"><h3>${CAT_ICON[g.cat]||'📁'} ${esc(g.cat)} <span class="tag bad">${n(g.items.length)} รายการ</span></h3></div><div class="product-gallery" style="padding:14px">${g.items.map(p=>`<div class="product-tile" onclick="openProduct('${esc(p.code)}')"><div class="product-photo" data-img="${esc(p.code)}">${placeholder()}</div><div class="product-info"><strong>${esc(p.name)}</strong><div class="muted small">${esc(p.code)} · ${esc(g.cat)}</div><div style="margin-top:8px"><span class="tag bad">หมด (0 ชิ้น)</span></div><div class="small muted" style="margin-top:4px">แตะเพื่อดูรูปและรายละเอียด</div></div></div>`).join('')}</div></div>`).join('');
+      hydrateGallery();
+    }
+  }else{
+    if(galEl)galEl.classList.add('hidden');
+    if(groupsEl){
+      groupsEl.classList.remove('hidden');
+      groupsEl.innerHTML=!allOos.length
+        ?'<div class="empty">🎉 ไม่มีสินค้าหมดในขณะนี้ — สินค้าทุกรายการมีสต๊อกคงเหลือ</div>'
+        :!groups.length
+          ?'<div class="empty">ไม่พบสินค้าหมดตามเงื่อนไขที่ค้นหา</div>'
+          :groups.map(g=>`<div class="oos-group"><div class="oos-group-head"><h3>${CAT_ICON[g.cat]||'📁'} ${esc(g.cat)} <span class="tag bad">${n(g.items.length)} รายการ</span></h3><label class="adminonly"><input type="checkbox" class="oosGroupCheck" data-cat="${esc(g.cat)}"> เลือกทั้งหมวด</label></div><div class="tablewrap"><table><thead><tr><th class="adminonly" style="width:36px"></th><th>รหัสสินค้า</th><th>ชื่อสินค้า</th><th>บาร์โค้ด</th><th>คงเหลือ</th><th>ต้นทุน/ชิ้น</th><th class="adminonly">จัดการ</th></tr></thead><tbody>${g.items.map(p=>`<tr><td class="adminonly"><input type="checkbox" class="oosCheck" data-code="${esc(p.code)}" ${oosSelectedCodes.has(p.code)?'checked':''}></td><td><a href="#" onclick="event.preventDefault();openProduct('${esc(p.code)}')" style="color:inherit;text-decoration:none;font-weight:600">${esc(p.code)}</a></td><td>${esc(p.name)}</td><td>${esc(p.barcode||'—')}</td><td><span class="tag bad">0</span></td><td>${n(p.cost)}</td><td class="adminonly"><div class="oos-actions"><button class="green" onclick="restockProduct('${esc(p.code)}')">+ รับเข้า</button><button class="secondary" onclick="editProduct('${esc(p.code)}')">แก้ไข</button></div></td></tr>`).join('')}</tbody></table></div></div>`).join('');
+    }
+  }
+  document.querySelectorAll('#outofstock .adminonly').forEach(el=>el.classList.toggle('hidden',!isAdmin));
+  syncOosSelection();
+}
+
 function render(){
-  let live=new Set(db.products.map(p=>p.code));[...selectedCodes].forEach(c=>{if(!live.has(c))selectedCodes.delete(c)});
-  let q=($('globalSearch').value||$('invSearch').value||'').toLowerCase();
+  const inStock=db.products.filter(p=>Number(p.qty)>0);
+  const outOfStock=db.products.filter(p=>Number(p.qty)<=0);
+  let liveInStock=new Set(inStock.map(p=>p.code));[...selectedCodes].forEach(c=>{if(!liveInStock.has(c))selectedCodes.delete(c)});
+  let q=($('invSearch').value||'').trim().toLowerCase();
   let cat=$('invCategory').value;
-  let filtered=db.products.filter(p=>(!cat||p.category===cat)&&(!q||(p.code+' '+p.name+' '+(p.barcode||'')).toLowerCase().includes(q))&&(!lowOnly||Number(p.qty)<=3));
+  let filtered=inStock.filter(p=>(!cat||p.category===cat)&&(!q||(p.code+' '+p.name+' '+(p.barcode||'')).toLowerCase().includes(q))&&(!lowOnly||Number(p.qty)<=3));
   if(lowOnly)filtered.sort((a,b)=>Number(a.qty)-Number(b.qty)||String(a.name).localeCompare(String(b.name),'th'));
   let total=filtered.length,size=pageSize>0?pageSize:total||1,pages=Math.max(1,Math.ceil(total/size));
   if(pageNo>pages)pageNo=pages;if(pageNo<1)pageNo=1;
   let start=(pageNo-1)*size,ps=pageSize>0?filtered.slice(start,start+size):filtered;
-  $('inventoryRows').innerHTML=ps.map(p=>`<tr><td class="adminonly"><input type="checkbox" class="rowCheck" data-code="${esc(p.code)}" ${selectedCodes.has(p.code)?'checked':''}></td><td>${esc(p.code)}</td><td>${esc(p.name)}</td><td>${esc(p.category)}</td><td>${esc(p.barcode||'—')}</td><td><span class="tag ${Number(p.qty)<=0?'bad':Number(p.qty)<=3?'warn':''}">${n(p.qty)}</span></td><td>${n(p.cost)}</td><td class="adminonly"><button class="secondary" onclick="editProduct('${esc(p.code)}')">แก้ไข</button></td></tr>`).join('')||'<tr><td colspan="8" class="empty">ไม่พบสินค้า</td></tr>';
+  $('inventoryRows').innerHTML=ps.map(p=>`<tr><td class="adminonly"><input type="checkbox" class="rowCheck" data-code="${esc(p.code)}" ${selectedCodes.has(p.code)?'checked':''}></td><td>${esc(p.code)}</td><td>${esc(p.name)}</td><td>${esc(p.category)}</td><td>${esc(p.barcode||'—')}</td><td><span class="tag ${Number(p.qty)<=3?'warn':''}">${n(p.qty)}</span></td><td>${n(p.cost)}</td><td class="adminonly"><button class="secondary" onclick="editProduct('${esc(p.code)}')">แก้ไข</button></td></tr>`).join('')||'<tr><td colspan="8" class="empty">ไม่พบสินค้าที่มีสต๊อก</td></tr>';
   syncSelection();
   renderPager(total,pages,start,ps.length);
-  $('productGallery').innerHTML=ps.map(p=>`<div class="product-tile" onclick="openProduct('${esc(p.code)}')"><div class="product-photo" data-img="${esc(p.code)}">${placeholder()}</div><div class="product-info"><strong>${esc(p.name)}</strong><div class="muted small">${esc(p.code)} · ${esc(p.category)}</div><div style="margin-top:8px">คงเหลือ <b>${n(p.qty)}</b> ชิ้น</div><div class="small muted">แตะเพื่อดูรูปและรายละเอียด</div></div></div>`).join('')||'<div class="empty">ไม่พบสินค้า</div>';
+  $('productGallery').innerHTML=ps.map(p=>`<div class="product-tile" onclick="openProduct('${esc(p.code)}')"><div class="product-photo" data-img="${esc(p.code)}">${placeholder()}</div><div class="product-info"><strong>${esc(p.name)}</strong><div class="muted small">${esc(p.code)} · ${esc(p.category)}</div><div style="margin-top:8px">คงเหลือ <b>${n(p.qty)}</b> ชิ้น</div><div class="small muted">แตะเพื่อดูรูปและรายละเอียด</div></div></div>`).join('')||'<div class="empty">ไม่พบสินค้าที่มีสต๊อก</div>';
   hydrateGallery();
   let units=db.products.reduce((s,p)=>s+p.qty,0);$('mUnits').textContent=n(units);$('mSkus').textContent=n(db.products.length);
+  if($('mSkusSub'))$('mSkusSub').textContent=`มีสต๊อก ${n(inStock.length)} · หมด ${n(outOfStock.length)}`;
   $('catConsole').textContent=n(db.products.filter(p=>p.category==='เครื่องเกม').reduce((s,p)=>s+p.qty,0));
   $('catPlush').textContent=n(db.products.filter(p=>p.category==='ตุ๊กตา').reduce((s,p)=>s+p.qty,0));
   $('catAcc').textContent=n(db.products.filter(p=>p.category==='จอยเกม/ACC').reduce((s,p)=>s+p.qty,0));
   $('catGame').textContent=n(db.products.filter(p=>p.category==='แผ่นเกม').reduce((s,p)=>s+p.qty,0));
   $('catGift').textContent=n(db.products.filter(p=>p.category==='ของแถม').reduce((s,p)=>s+p.qty,0));
   $('catNone').textContent=n(db.products.filter(p=>p.category==='ไม่มีหมวดหมู่').reduce((s,p)=>s+p.qty,0));
-  $('lowStock').textContent=n(db.products.filter(p=>Number(p.qty)<=3).length);
-  $('lowZero').textContent=n(db.products.filter(p=>Number(p.qty)<=0).length);
-  $('lowFew').textContent=n(db.products.filter(p=>Number(p.qty)>0&&Number(p.qty)<=3).length);
+  $('lowStock').textContent=n(inStock.filter(p=>Number(p.qty)<=3).length);
+  $('lowZero').textContent=n(outOfStock.length);
   let month=new Date().toISOString().slice(0,7);
   $('mIn').textContent=n(db.moves.filter(m=>m.kind==='รับเข้า'&&m.date.startsWith(month)).reduce((s,m)=>s+m.qty,0));
   $('mOut').textContent=n(db.moves.filter(m=>m.kind==='ขายออก'&&m.date.startsWith(month)).reduce((s,m)=>s+m.qty,0));
   $('recentRows').innerHTML=moveRows(db.moves.slice(0,8),false);
   $('moveProduct').innerHTML=db.products.map(p=>`<option value="${esc(p.code)}">${esc(p.code)} — ${esc(p.name)} (เหลือ ${p.qty}${Number(p.cost)>0?' · ฿'+n(p.cost):''})</option>`).join('');
   $('saleProduct').innerHTML=$('moveProduct').innerHTML;
+  renderOutOfStock();
   document.querySelectorAll('.adminonly').forEach(el=>el.classList.toggle('hidden',!isAdmin));
   renderBills();
 }
 
 function moveRows(moves,full=true){return moves.map(m=>`<tr><td>${esc(new Date(m.date).toLocaleString('th-TH'))}</td><td>${esc(m.kind)}</td><td>${esc(m.code)}</td><td>${esc(m.name)}</td><td>${n(m.qty)}</td>${full?`<td>${n(m.price*m.qty)}</td>`:''}<td>${esc(m.note||'—')}</td></tr>`).join('')||`<tr><td colspan="${full?7:6}" class="empty">ยังไม่มีรายการ</td></tr>`}
 
-function page(name){if((name==='movement'||name==='sale'||name==='discounts'||name==='reservations')&&!isAdmin)name='dashboard';document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!==name));document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===name));$('pageTitle').textContent=({dashboard:'ภาพรวมคลังสินค้า',inventory:'คลังสินค้า',movement:'รับเข้า / โอน',sale:'ขายสินค้า',discounts:'ส่วนลด / โปรโมชั่น',reservations:'การจองจากลูกค้า',excel:'นำเข้า–ส่งออก Excel',reports:'รายงานสต๊อก'})[name];if(name==='dashboard')loadBest();if(name==='sale'){renderCart();if(!Number($('salePrice').value))autoFillSalePrice()}if(name==='discounts')loadDiscounts();if(name==='reservations')loadReservations();if(name==='excel')ensureXLSX().catch(()=>{})}
+function page(name){if((name==='movement'||name==='sale'||name==='discounts'||name==='reservations')&&!isAdmin)name='dashboard';document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!==name));document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===name));$('pageTitle').textContent=({dashboard:'ภาพรวมคลังสินค้า',inventory:'คลังสินค้า',outofstock:'สินค้าหมด (0 ชิ้น)',movement:'รับเข้า / โอน',sale:'ขายสินค้า',discounts:'ส่วนลด / โปรโมชั่น',reservations:'การจองจากลูกค้า',excel:'นำเข้า–ส่งออก Excel',reports:'รายงานสต๊อก'})[name];if(name==='dashboard')loadBest();if(name==='outofstock')renderOutOfStock();if(name==='sale'){renderCart();if(!Number($('salePrice').value))autoFillSalePrice()}if(name==='discounts')loadDiscounts();if(name==='reservations')loadReservations();if(name==='excel')ensureXLSX().catch(()=>{})}
 const navOpen=()=>$('navDrawer').classList.contains('open');
 function openNav(){const d=$('navDrawer'),b=$('navBackdrop'),btn=$('navMenuBtn');if(!d)return;clearTimeout(navAnim);d.classList.remove('dragging');d.style.transition='';d.style.transform='';if(b){b.classList.remove('dragging');b.style.transition='';b.style.opacity=''}d.classList.add('open');if(b)b.classList.add('open');if(btn)btn.setAttribute('aria-expanded','true');document.body.style.overflow='hidden'}
 function closeNav(){const d=$('navDrawer'),b=$('navBackdrop'),btn=$('navMenuBtn');clearTimeout(navAnim);if(d){d.classList.remove('dragging','open');d.style.transition='';d.style.transform=''}if(b){b.classList.remove('dragging','open');b.style.transition='';b.style.opacity=''}if(btn)btn.setAttribute('aria-expanded','false');document.body.style.overflow=''}
@@ -887,18 +1005,70 @@ document.addEventListener('touchend',()=>{
   dragEnd(open);
 },{passive:true});
 document.addEventListener('touchcancel',dragReset,{passive:true});
-$('globalSearch').oninput=()=>{const v=$('globalSearch').value.trim();if(/^RSV-/i.test(v)&&isAdmin){page('reservations');$('rsvStatusFilter').value='';$('rsvSearch').value=v;renderReservations();return}page('inventory');$('invSearch').value=$('globalSearch').value;pageNo=1;render()};
+$('globalSearch').oninput=()=>{
+  const raw=$('globalSearch').value,v=raw.trim();
+  if(/^RSV-/i.test(v)&&isAdmin){page('reservations');$('rsvStatusFilter').value='';$('rsvSearch').value=v;renderReservations();return}
+  const q=v.toLowerCase();
+  const onOos=!$('outofstock').classList.contains('hidden');
+  if(onOos){
+    $('oosSearch').value=raw;renderOutOfStock();return;
+  }
+  if(q){
+    const hasIn=db.products.some(p=>Number(p.qty)>0&&(p.code+' '+p.name+' '+(p.barcode||'')).toLowerCase().includes(q));
+    const hasOos=db.products.some(p=>Number(p.qty)<=0&&(p.code+' '+p.name+' '+(p.barcode||'')).toLowerCase().includes(q));
+    if(!hasIn&&hasOos){
+      page('outofstock');$('oosCategory').value='';$('oosSearch').value=raw;renderOutOfStock();return;
+    }
+  }
+  page('inventory');$('invSearch').value=raw;pageNo=1;render();
+};
 $('globalSearch').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const v=$('globalSearch').value.trim();if(/^RSV-/i.test(v)&&isAdmin){e.preventDefault();handleReservationScan(v)}});
-$('invSearch').oninput=()=>{pageNo=1;render()};$('invSearch').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const v=$('invSearch').value.trim(),p=v?findScanProduct(v):null;if(!p)return;e.preventDefault();$('invSearch').value=p.code;pageNo=1;render();openProduct(p.code)});$('invCategory').onchange=()=>{pageNo=1;render()};
+$('invSearch').oninput=()=>{pageNo=1;render()};$('invSearch').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const v=$('invSearch').value.trim(),p=v?findScanProduct(v):null;if(!p)return;e.preventDefault();if(Number(p.qty)<=0){page('outofstock');$('oosCategory').value='';$('oosSearch').value=p.code;renderOutOfStock();openProduct(p.code);return}$('invSearch').value=p.code;pageNo=1;render();openProduct(p.code)});$('invCategory').onchange=()=>{pageNo=1;render()};
 $('showGalleryBtn').onclick=()=>{$('productGallery').classList.remove('hidden');$('inventoryTableWrap').classList.add('hidden')};
 $('showTableBtn').onclick=()=>{$('productGallery').classList.add('hidden');$('inventoryTableWrap').classList.remove('hidden')};
 $('catalogBtn').onclick=exportCatalog;
-$('lowFilter').onclick=()=>{setLowFilter(!lowOnly);pageNo=1;render();note(lowOnly?'แสดงเฉพาะสินค้าใกล้หมด (เหลือ 3 ชิ้นหรือน้อยกว่า)':'แสดงสินค้าทั้งหมด')};
-$('catalogExcelBtn').onclick=exportCatalogExcel;
+$('lowFilter').onclick=()=>{setLowFilter(!lowOnly);pageNo=1;render();note(lowOnly?'แสดงเฉพาะสินค้าใกล้หมด (เหลือ 1–3 ชิ้น)':'แสดงสินค้าที่มีสต๊อกทั้งหมด')};
+$('catalogExcelBtn').onclick=()=>exportCatalogExcel(db.products.filter(p=>Number(p.qty)>0).map(p=>p.code),'nintendo-catalog');
+$('oosSearch').oninput=()=>renderOutOfStock();
+$('oosSearch').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const v=$('oosSearch').value.trim(),p=v?findScanProduct(v):null;if(!p)return;e.preventDefault();if(Number(p.qty)>0){page('inventory');$('invCategory').value='';$('invSearch').value=p.code;pageNo=1;render();openProduct(p.code);return}$('oosSearch').value=p.code;renderOutOfStock();openProduct(p.code)});
+$('oosCategory').onchange=()=>renderOutOfStock();
+$('oosShowGroupBtn').onclick=()=>{oosView='group';renderOutOfStock()};
+$('oosShowGalleryBtn').onclick=()=>{oosView='gallery';renderOutOfStock()};
+$('oosExcelBtn').onclick=()=>exportCatalogExcel(db.products.filter(p=>Number(p.qty)<=0).map(p=>p.code),'nintendo-out-of-stock');
+$('oosGroups').addEventListener('change',e=>{
+  const gc=e.target.closest('.oosGroupCheck');
+  if(gc){
+    const grp=gc.closest('.oos-group');
+    if(grp)grp.querySelectorAll('.oosCheck').forEach(c=>{c.checked=gc.checked;if(gc.checked)oosSelectedCodes.add(c.dataset.code);else oosSelectedCodes.delete(c.dataset.code)});
+    syncOosSelection();
+    return;
+  }
+  const c=e.target.closest('.oosCheck');
+  if(!c)return;
+  if(c.checked)oosSelectedCodes.add(c.dataset.code);else oosSelectedCodes.delete(c.dataset.code);
+  syncOosSelection();
+});
+$('oosBulkDelete').onclick=async()=>{
+  if(!sb||!isAdmin||!oosSelectedCodes.size)return;
+  const codes=[...oosSelectedCodes];
+  if(!confirm('ลบสินค้าหมด '+codes.length+' รายการ?\n'+codes.slice(0,12).join(', ')+(codes.length>12?' ...':'')+'\n\nการลบไม่สามารถย้อนกลับได้'))return;
+  const {error}=await sb.from('products').delete().in('code',codes);
+  if(error)return note('ลบไม่สำเร็จ: '+error.message,'err');
+  oosSelectedCodes.clear();await save();note('ลบสินค้าแล้ว '+codes.length+' รายการ');
+};
+$('oosBulkMove').onclick=async()=>{
+  if(!sb||!isAdmin||!oosSelectedCodes.size)return;
+  const cat=$('oosBulkCategory').value;if(!cat)return note('เลือกหมวดหมู่ที่ต้องการย้ายก่อน','err');
+  const codes=[...oosSelectedCodes];
+  if(!confirm('ย้ายสินค้าหมด '+codes.length+' รายการ ไปหมวด "'+cat+'"?\n'+codes.slice(0,12).join(', ')+(codes.length>12?' ...':'')))return;
+  const {error}=await sb.from('products').update({category:cat}).in('code',codes);
+  if(error)return note('ย้ายหมวดหมู่ไม่สำเร็จ: '+error.message,'err');
+  oosSelectedCodes.clear();$('oosBulkCategory').value='';await save();note('ย้ายสินค้า '+codes.length+' รายการไปหมวด '+cat+' แล้ว','ok');
+};
 function safeSheetName(name){return String(name||'ไม่มีหมวดหมู่').replace(/[\\\/\?\*\[\]:]/g,' ').trim().slice(0,31)||'ไม่มีหมวดหมู่'}
-async function exportCatalogExcel(codes){
+async function exportCatalogExcel(codes,filenamePrefix){
   try{await ensureXLSX()}catch(e){return note(e.message,'err')}
-  const src=Array.isArray(codes)&&codes.length?db.products.filter(p=>codes.includes(p.code)):db.products;
+  const src=Array.isArray(codes)?db.products.filter(p=>codes.includes(p.code)):db.products;
   if(!src.length)return note('ไม่มีสินค้าให้ส่งออก','err');
   const groups=new Map();
   src.forEach(p=>{const k=String(p.category||'').trim()||'ไม่มีหมวดหมู่';if(!groups.has(k))groups.set(k,[]);groups.get(k).push(p)});
@@ -913,7 +1083,8 @@ async function exportCatalogExcel(codes){
     ws['!cols']=[{wch:16},{wch:46},{wch:16},{wch:20},{wch:10},{wch:12}];
     XLSX.utils.book_append_sheet(wb,ws,name);
   });
-  try{XLSX.writeFile(wb,'nintendo-catalog-'+new Date().toISOString().slice(0,10)+'.xlsx')}catch(e){return note('สร้างไฟล์ Excel ไม่สำเร็จ: '+e.message,'err')}
+  const prefix=filenamePrefix||'nintendo-catalog';
+  try{XLSX.writeFile(wb,prefix+'-'+new Date().toISOString().slice(0,10)+'.xlsx')}catch(e){return note('สร้างไฟล์ Excel ไม่สำเร็จ: '+e.message,'err')}
   note('ส่งออก Excel แยก '+groups.size+' หมวดหมู่ · '+src.length+' รายการ','ok');
 }
 function catalogGroupsJSON(list){
@@ -1166,6 +1337,12 @@ async function handleScan(val){
     return;
   }
   const p=findScanProduct(clean);
+  if(p&&Number(p.qty)<=0){
+    page('outofstock');
+    $('oosCategory').value='';$('oosSearch').value=p.code;renderOutOfStock();
+    openProduct(p.code);note('พบสินค้า (หมดสต๊อก 0 ชิ้น): '+p.name,'ok');
+    return;
+  }
   page('inventory');
   $('invCategory').value='';$('invSearch').value=p?p.code:clean;pageNo=1;render();
   if(p){openProduct(p.code);note('พบสินค้า: '+p.name+' · คงเหลือ '+n(p.qty)+' ชิ้น','ok')}
